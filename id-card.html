@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital ID Card</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .id-search-box {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+        }
+
+        .id-card-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .id-card {
+            width: 720px;
+            background: linear-gradient(135deg, #0f4c81, #1e6bb8);
+            color: white;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+        }
+
+        .id-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .id-card-top h2 {
+            margin-bottom: 8px;
+            font-size: 28px;
+        }
+
+        .id-card-top p {
+            margin: 4px 0;
+            opacity: 0.95;
+        }
+
+        .id-photo-box {
+            width: 150px;
+            height: 170px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .id-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .id-card-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 28px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 20px;
+            border-radius: 14px;
+        }
+
+        .id-item span {
+            display: block;
+            font-size: 13px;
+            opacity: 0.85;
+            margin-bottom: 5px;
+        }
+
+        .id-item strong {
+            font-size: 17px;
+        }
+
+        .id-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media print {
+            header, .id-search-box, .id-actions, footer {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            .container {
+                width: 100%;
+                margin: 0;
+            }
+
+            .id-card {
+                box-shadow: none;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .id-card {
+                width: 100%;
+            }
+
+            .id-card-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .id-card-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Digital ID Issuance</h1>
+    <p>View and print the generated digital national ID card.</p>
+    <p id="userInfo"></p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="track.html">Track</a>
+        <a href="dashboard.html">Dashboard</a>
+        <button class="btn" onclick="logoutUser()">Logout</button>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="id-search-box">
+        <h2 class="section-title">Load Digital ID</h2>
+        <form id="idCardForm">
+            <div class="form-group">
+                <label for="id-app-number">Application Number</label>
+                <input type="text" id="id-app-number" placeholder="Example: CNI-2026-12345">
+            </div>
+            <button type="submit" class="btn">Generate ID Card</button>
+            <div id="idCardMessage" class="message"></div>
+        </form>
+    </div>
+
+    <div class="id-card-container">
+        <div class="id-card" id="digitalIdCard" style="display: none;">
+            <div class="id-card-top">
+                <div>
+                    <h2>Republic of Cameroon</h2>
+                    <p>Digital National Identity Card</p>
+                    <p><strong>ID Number:</strong> <span id="card-id-number">-</span></p>
+                </div>
+
+                <div class="id-photo-box">
+                    <img id="card-photo" src="" alt="Passport Photo">
+                </div>
+            </div>
+
+            <div class="id-card-details">
+                <div class="id-item">
+                    <span>Full Name</span>
+                    <strong id="card-fullname">-</strong>
+                </div>
+
+                <div class="id-item">
+                    <span>Application Number</span>
+                    <strong id="card-application-number">-</strong>
+                </div>
+
+                <div class="id-item">
+                    <span>Nationality</span>
+                    <strong id="card-nationality">-</strong>
+                </div>
+
+                <div class="id-item">
+                    <span>Region</span>
+                    <strong id="card-region">-</strong>
+                </div>
+
+                <div class="id-item">
+                    <span>Date of Birth</span>
+                    <strong id="card-dob">-</strong>
+                </div>
+
+                <div class="id-item">
+                    <span>Gender</span>
+                    <strong id="card-gender">-</strong>
+                </div>
+
+                <div class="id-item">
+                    <span>Status</span>
+                    <strong id="card-status">-</strong>
+                </div>
+
+                <div class="id-item">
+                    <span>Issued On</span>
+                    <strong id="card-issued-date">-</strong>
+                </div>
+            </div>
+
+            <div class="id-actions">
+                <button class="btn" onclick="window.print()">Print ID</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Digital National ID Registration & Verification System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

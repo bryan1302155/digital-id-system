@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Citizen Registration</h1>
+    <p>Please complete the form carefully so your application can be processed smoothly.</p>
+    <p id="userInfo"></p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+        <a href="track.html">Track</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="form-box">
+        <h2>National ID Application Form</h2>
+        <p class="subtitle">Fill in your details below and make sure everything is correct before submitting.</p>
+
+        <div class="info-box">
+            Tip: use real and accurate information so your application will not be delayed during verification.
+        </div>
+
+        <form id="registerForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender">
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="region">Region</label>
+                    <select id="region">
+                        <option value="">Select region</option>
+                        <option>Adamawa</option>
+                        <option>Centre</option>
+                        <option>East</option>
+                        <option>Far North</option>
+                        <option>Littoral</option>
+                        <option>North</option>
+                        <option>North West</option>
+                        <option>South</option>
+                        <option>South West</option>
+                        <option>West</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email address">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nationality">Nationality</label>
+                    <input type="text" id="nationality" placeholder="Enter your nationality">
+                </div>
+
+                <div class="form-group">
+                    <label for="occupation">Occupation</label>
+                    <input type="text" id="occupation" placeholder="Enter your occupation">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Residential Address</label>
+                <textarea id="address" placeholder="Enter your full residential address"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="photo">Passport Photo</label>
+                    <input type="file" id="photo">
+                </div>
+
+                <div class="form-group">
+                    <label for="document">Supporting Document</label>
+                    <input type="file" id="document">
+                </div>
+            </div>
+
+            <button type="submit" class="btn">Submit Application</button>
+            <div id="registerMessage" class="message"></div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Digital National ID Registration & Verification System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

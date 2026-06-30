@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Government Dashboard</h1>
+    <p>Monitor registrations, approvals, rejections, and overall activity at a glance.</p>
+    <p id="userInfo"></p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="officer.html">Officer Panel</a>
+        <a href="dashboard.html">Dashboard</a>
+        <button class="btn" onclick="logoutUser()">Logout</button>
+
+    </nav>
+</header>
+
+<div class="container">
+    <h2 class="section-title">Overview</h2>
+    <div class="stats">
+    <div class="stat-card">
+        <h3>Total Registrations</h3>
+        <p id="totalCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending Applications</h3>
+        <p id="pendingCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Approved Applications</h3>
+        <p id="approvedCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Rejected Applications</h3>
+        <p id="rejectedCount">0</p>
+    </div>
+    
+</div>
+<div class="table-box">
+    <h2 class="section-title">Applications by Region</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Region</th>
+                <th>Total Applications</th>
+            </tr>
+        </thead>
+        <tbody id="regionAnalyticsBody">
+            <tr>
+                <td colspan="2">Loading region analytics...</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 20px;">
+        <button class="btn" onclick="exportApplicationsToCSV()">Export Applications CSV</button>
+    </div>
+</div>
+    <div class="cards">
+        <div class="card">
+            <h3>Regional Activity</h3>
+            <p>Littoral and Centre currently have the highest number of new applications.</p>
+        </div>
+
+        <div class="card">
+            <h3>Verification Queue</h3>
+            <p>Most pending files are still waiting for officer review and validation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Processing Insight</h3>
+            <p>The average processing speed improved compared to the previous week.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Digital National ID Registration & Verification System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
